@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../src/shadcn.css";
+@source "./index.html";
+:root { --vscode-editor-background:#1f1f1f; --vscode-editor-foreground:#ccc; --vscode-foreground:#ccc; --vscode-surface-background:#252526; --vscode-surface-foreground:#ccc; --vscode-editor-border:#454545; --vscode-button-background:#0078d4; --vscode-button-foreground:white; --vscode-button-secondaryBackground:#3a3d41; --vscode-button-secondaryForeground:white; --vscode-input-background:#3c3c3c; --vscode-input-border:#666; --vscode-descriptionForeground:#aaa; --vscode-focusBorder:#007fd4; }
+.vscode-light { --vscode-editor-background:white; --vscode-editor-foreground:#333; --vscode-foreground:#333; --vscode-surface-background:#f3f3f3; --vscode-surface-foreground:#333; --vscode-editor-border:#d4d4d4; --vscode-button-background:#0078d4; --vscode-button-foreground:white; --vscode-button-secondaryBackground:#e5e5e5; --vscode-button-secondaryForeground:#333; --vscode-input-background:white; --vscode-input-border:#999; --vscode-descriptionForeground:#616161; --vscode-focusBorder:#0090f1; }

@@ -1,0 +1,11 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "tabWidth": 4,
+    "options": {
+        "typeAware": true
+    },
+    "sortTailwindcss": true,
+    "svelte": true,
+    "printWidth": 80,
+    "trailingComma": "all"
+}

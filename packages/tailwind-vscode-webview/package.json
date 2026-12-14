@@ -1,0 +1,44 @@
+{
+    "name": "tailwind-vscode-webview",
+    "version": "1.0.1",
+    "description": "mapping vscode's theme tokens to tailwindcss & shadcn/ui variable(s) to be used in ext-webview",
+    "homepage": "https://github.com/kavin81/extgroups/blob/main/packages/tailwind-vscode-webview/README.md",
+    "license": "Apache-2.0",
+    "author": {
+        "name": "kavin"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/kavin81/extgroups.git",
+        "directory": "packages/tailwind-vscode-webview"
+    },
+    "files": [
+        "src",
+        "dist",
+        "LICENSE",
+        "README.md"
+    ],
+    "exports": {
+        ".": "./src/index.css",
+        "./shadcn": "./src/shadcn.css"
+    },
+    "scripts": {
+        "build": "pnpm run build:tailwind && pnpm run build:shadcn",
+        "build:tailwind": "mkdir -p dist && tailwindcss -i ./src/index.css -o ./dist/index.css",
+        "build:shadcn": "mkdir -p dist && tailwindcss -i ./src/shadcn.css -o ./dist/shadcn.css",
+        "watch": "pnpm run watch:tailwind & pnpm run watch:shadcn",
+        "watch:tailwind": "mkdir -p dist && tailwindcss -i ./src/index.css -o ./dist/index.css --watch",
+        "watch:shadcn": "mkdir -p dist && tailwindcss -i ./src/shadcn.css -o ./dist/shadcn.css --watch",
+        "prepare": "pnpm build",
+        "playground": "tailwindcss -i ./playground/input.css -o ./playground/output.css --watch",
+        "playground:build": "tailwindcss -i ./playground/input.css -o ./playground/output.css"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    },
+    "peerDependencies": {
+        "tailwindcss": "^4.0.0"
+    },
+    "readme": "README.md"
+}

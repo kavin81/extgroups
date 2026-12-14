@@ -1,0 +1,98 @@
+@import "./index.css";
+
+/*
+    source: https://ui.shadcn.com/docs/theming#theme-tokens
+*/
+
+@custom-variant dark (&:where(.dark, .dark *, .vscode-dark, .vscode-dark *, .vscode-high-contrast, .vscode-high-contrast *));
+
+:root,
+.dark {
+    --background: var(--color-editor-background, var(--color-sideBar-background));
+    --foreground: var(--color-editor-foreground, var(--color-sideBar-foreground));
+    --card: var(--color-surface-background, var(--color-editor-background));
+    --card-foreground: var(--color-surface-foreground, var(--color-foreground));
+    --popover: var(--color-dropdown-listBackground, var(--color-dropdown-background));
+    --popover-foreground: var(--color-dropdown-foreground, var(--color-foreground));
+    --primary: var(--color-button-background);
+    --primary-foreground: var(--color-button-foreground);
+    --secondary: var(--color-button-secondaryBackground, var(--color-badge-background));
+    --secondary-foreground: var(--color-button-secondaryForeground, var(--color-badge-foreground));
+    --muted: var(--color-input-background, var(--color-sideBar-background));
+    --muted-foreground: var(--color-descriptionForeground);
+    --accent: var(--color-list-hoverBackground, var(--color-toolbar-hoverBackground));
+    --accent-foreground: var(--color-list-hoverForeground, var(--color-foreground));
+    --destructive: var(--color-errorForeground);
+    --destructive-foreground: var(--color-button-foreground);
+    --border: var(--color-editor-border, var(--color-widget-border));
+    --input: var(--color-input-border, var(--color-dropdown-border));
+    --ring: var(--color-focusBorder);
+    --chart-1: var(--color-charts-blue);
+    --chart-2: var(--color-charts-green);
+    --chart-3: var(--color-charts-orange);
+    --chart-4: var(--color-charts-purple);
+    --chart-5: var(--color-charts-red);
+    --sidebar: var(--color-sideBar-background);
+    --sidebar-foreground: var(--color-sideBar-foreground, var(--color-foreground));
+    --sidebar-primary: var(--color-button-background);
+    --sidebar-primary-foreground: var(--color-button-foreground);
+    --sidebar-accent: var(--color-list-hoverBackground, var(--color-toolbar-hoverBackground));
+    --sidebar-accent-foreground: var(--color-list-hoverForeground, var(--color-foreground));
+    --sidebar-border: var(--color-sideBar-border, var(--color-widget-border));
+    --sidebar-ring: var(--color-focusBorder);
+    --radius: 0.25rem;
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+
+@layer base {
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+}
