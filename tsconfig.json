@@ -13,5 +13,6 @@
         "noEmit": true,
         "types": ["node", "vscode", "@types/vscode-webview", "vite/client"]
     },
-    "include": ["src/**/*.ts", "src/**/*.svelte"]
+    "include": ["src/**/*.ts", "src/**/*.svelte"],
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
 }
