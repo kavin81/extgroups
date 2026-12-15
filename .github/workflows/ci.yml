@@ -1,0 +1,36 @@
+name: CI
+
+on:
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        runs-on: ubuntu-slim
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "26.12.x"
+                  cache: pnpm
+                  cache-dependency-path: pnpm-lock.yaml
+
+            - name: install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: check types
+              run: pnpm run check
+
+            - name: package extension
+              run: pnpm run package
