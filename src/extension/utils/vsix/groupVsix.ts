@@ -6,7 +6,6 @@ import contentTypes from "./contentTypes.xml?raw";
 import { readFile } from "node:fs/promises";
 import { groupIconCollections } from "~/shared/extensionGroups/icons";
 import type { ExtensionGroup } from "~/shared/extensionGroups/types";
-import html from "html-template-tag";
 
 let wasmReady: Promise<void> | undefined;
 export async function renderGroupIcon(
@@ -31,7 +30,7 @@ export async function renderGroupIcon(
     await wasmReady;
     const svg = iconToSVG(data, { width: "128", height: "128" });
     const renderer = new Resvg(
-        html`<svg
+        `<svg
             xmlns="http://www.w3.org/2000/svg"
             width="128"
             height="128"
